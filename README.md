@@ -39,7 +39,7 @@ nothing about your Favorites selection changes underneath it.
 
 ### Tag-driven workflows
 
-"Import Tags..." loads a CSV or JSON register map — real labels and descriptions
+"Import Tags..." loads a CSV, JSON or [`.mbmap.json`](https://github.com/nobrega8/mbmap-library) register map — real labels and descriptions
 ("Ambient Temp," not "register 40021") instead of bare addresses, ready to drop into
 Favorites via "Add From Tag..." Combined with live search/filter across label,
 description, address, and unit, a large register map stays navigable instead of
@@ -65,7 +65,7 @@ industrial-tool capability without the industrial-tool interface.
   editable per-row from a format picker.
 - **Addressing convention toggle**: 0-based (PDU) or Modicon (4xxxx) style addresses,
   applied consistently across every address field.
-- **Tag database import** from CSV or JSON, driving the Favorites picker and giving
+- **Tag database import** from CSV, JSON or `.mbmap.json`, driving the Favorites picker and giving
   registers real labels/descriptions instead of bare addresses.
 - **Search/filter** across label, description, address, and unit, live across both
   Normal and Favorites views.

@@ -15,6 +15,7 @@ class TagDatabaseControllerTest : public QObject
 private slots:
     void importCsvPopulatesTheGivenModel();
     void importJsonPopulatesTheGivenModel();
+    void importMbmapPopulatesTheGivenModel();
     void missingFileEmitsAnErrorAndImportsNothing();
 };
 
@@ -49,6 +50,25 @@ void TagDatabaseControllerTest::importJsonPopulatesTheGivenModel()
     QSignalSpy spy(&controller, &TagDatabaseController::importFinished);
 
     controller.importJson(file.fileName(), &model);
+
+    QCOMPARE(model.rowCount(), 1);
+    QCOMPARE(spy.count(), 1);
+    QCOMPARE(spy.at(0).at(0).toInt(), 1);
+}
+
+void TagDatabaseControllerTest::importMbmapPopulatesTheGivenModel()
+{
+    QTemporaryFile file(QDir::tempPath() + QStringLiteral("/tagdb_test_XXXXXX.mbmap.json"));
+    QVERIFY(file.open());
+    file.write(R"({ "mbmap": 2, "registers": [
+        { "name": "Tank", "area": "holding", "address": 10, "type": "uint16" }] })");
+    file.close();
+
+    TagDatabaseController controller;
+    TagDatabaseModel model;
+    QSignalSpy spy(&controller, &TagDatabaseController::importFinished);
+
+    controller.importMbmap(file.fileName(), &model);
 
     QCOMPARE(model.rowCount(), 1);
     QCOMPARE(spy.count(), 1);

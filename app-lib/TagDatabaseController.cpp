@@ -6,6 +6,7 @@
 #include "importer/CsvTagParser.h"
 #include "importer/ITagFileParser.h"
 #include "importer/JsonTagParser.h"
+#include "importer/MbmapTagParser.h"
 #include "models/TagDatabaseModel.h"
 
 namespace ModbusViewer::AppLib {
@@ -55,6 +56,12 @@ void TagDatabaseController::importCsv(const QString &filePath, TagDatabaseModel 
 void TagDatabaseController::importJson(const QString &filePath, TagDatabaseModel *model)
 {
     Core::JsonTagParser parser;
+    importUsing(parser, filePath, model);
+}
+
+void TagDatabaseController::importMbmap(const QString &filePath, TagDatabaseModel *model)
+{
+    Core::MbmapTagParser parser;
     importUsing(parser, filePath, model);
 }
 

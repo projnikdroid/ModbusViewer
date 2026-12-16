@@ -31,6 +31,7 @@ public:
 
     Q_INVOKABLE void importCsv(const QString &filePath, TagDatabaseModel *model);
     Q_INVOKABLE void importJson(const QString &filePath, TagDatabaseModel *model);
+    Q_INVOKABLE void importMbmap(const QString &filePath, TagDatabaseModel *model);
 
 signals:
     void importFinished(int count, const QStringList &errors);
