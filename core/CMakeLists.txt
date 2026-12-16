@@ -12,6 +12,7 @@ add_library(modbusviewer_core STATIC
     importer/TagRowParser.cpp
     importer/CsvTagParser.cpp
     importer/JsonTagParser.cpp
+    importer/MbmapTagParser.cpp
     poll/PollEngine.cpp
     poll/ReadCoalescer.cpp
     transport/ITransport.h

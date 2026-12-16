@@ -39,6 +39,18 @@ comma-split, **no quoted-field escaping** (a comma inside a description breaks t
 row — known limitation, see `PROGRESS.md` rough edges). JSON is an array of objects
 with the same keys, values as JSON strings or numbers.
 
+**`.mbmap.json` import:** `MbmapTagParser` reads version 2 of the open
+[mbmap](https://github.com/nobrega8/mbmap-library/blob/main/SPEC.md) format and
+builds the same field map `parseTagRow()` takes, so validation is shared. It maps
+`area`, `address` (minus `address_base`), `name` (label), `description`, `unit`,
+`scale`, `offset`, `int16`/`uint16`/`int32`/`uint32`/`float32` (the matching
+`DisplayFormat`), and `byte_order` plus `word_order` (file default, per-register
+override) to ABCD/BADC/CDAB/DCBA. A register the app cannot show correctly is
+skipped with one error line instead of being imported wrong: `int64`/`uint64`/
+`float64`/`string`, a single bit of a register, a `scale_factor` register, and a
+little `byte_order` on a 16-bit value. Connection settings and translation tables
+are not read. `ImportTagFileDialog` picks the parser for a `*.mbmap.json` name.
+
 ## Search
 
 `RegisterFilterProxyModel : QSortFilterProxyModel` (QML_ELEMENT) overrides
